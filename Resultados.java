@@ -1,32 +1,32 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Resultados {
-    private int codigoPaciente;
-    private int idExamen;
-    private int idParametro;
-    private String valorResultado;
-    private String fechaResultado;
+    private int idResultado;
+    private String tipoExamen;
+    private String valor;
+    private String unidad;
+    private String fecha;
+    private static List<Resultados> listaResultados = new ArrayList<>();
 
-    public Resultados() {}
-
-    public Resultados(int codigoPaciente, int idExamen, int idParametro, String valorResultado, String fechaResultado) {
-        this.codigoPaciente = codigoPaciente;
-        this.idExamen = idExamen;
-        this.idParametro = idParametro;
-        this.valorResultado = valorResultado;
-        this.fechaResultado = fechaResultado;
+    public Resultados(int idResultado, String tipoExamen, String valor, String unidad, String fecha) {
+        this.idResultado = idResultado;
+        this.tipoExamen = tipoExamen;
+        this.valor = valor;
+        this.unidad = unidad;
+        this.fecha = fecha;
     }
 
-    public int getCodigoPaciente() { return codigoPaciente; }
-    public void setCodigoPaciente(int codigoPaciente) { this.codigoPaciente = codigoPaciente; }
+    public void guardarResultado() {
+        listaResultados.add(this);
+        System.out.println("Resultado guardado: " + tipoExamen + " - " + valor + " " + unidad);
+    }
 
-    public int getIdExamen() { return idExamen; }
-    public void setIdExamen(int idExamen) { this.idExamen = idExamen; }
+    public static void mostrarResultados() {
+        System.out.println("Lista de Resultados:");
+        for (Resultados r : listaResultados) {
+            System.out.println(r.idResultado + " | " + r.tipoExamen + " | " + r.valor + " " + r.unidad + " | " + r.fecha);
+        }
+    }
 
-    public int getIdParametro() { return idParametro; }
-    public void setIdParametro(int idParametro) { this.idParametro = idParametro; }
-
-    public String getValorResultado() { return valorResultado; }
-    public void setValorResultado(String valorResultado) { this.valorResultado = valorResultado; }
-
-    public String getFechaResultado() { return fechaResultado; }
-    public void setFechaResultado(String fechaResultado) { this.fechaResultado = fechaResultado; }
 }

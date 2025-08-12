@@ -40,4 +40,14 @@ public class Examen {
 
     public String getLaboratorioProceso() { return laboratorioProceso; }
     public void setLaboratorioProceso(String laboratorioProceso) { this.laboratorioProceso = laboratorioProceso; }
+
+    public void simularProcesoExamen() {
+        System.out.println("Procesando el examen: " + nombreExamen + "...");
+        try {
+            Thread.sleep(4000); 
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        System.out.println("El examen " + nombreExamen + " ha finalizado su procesamiento.");
+    }
 }
